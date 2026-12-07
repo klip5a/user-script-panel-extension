@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wxt",
-    "dev:firefox": "wxt -b firefox",
-    "build": "wxt build",
-    "build:firefox": "wxt build -b firefox",
-    "zip": "wxt zip",
-    "zip:firefox": "wxt zip -b firefox",
+    "dev": "node scripts/wxt.mjs",
+    "dev:firefox": "node scripts/wxt.mjs -b firefox",
+    "build": "node scripts/wxt.mjs build",
+    "build:firefox": "node scripts/wxt.mjs build -b firefox",
+    "zip": "node scripts/wxt.mjs zip",
+    "zip:firefox": "node scripts/wxt.mjs zip -b firefox",
     "typecheck": "tsc --noEmit",
-    "postinstall": "wxt prepare"
+    "postinstall": "node scripts/wxt.mjs prepare"
   },
   "dependencies": {
     "preact": "^10.27.2"
