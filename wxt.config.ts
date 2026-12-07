@@ -6,7 +6,7 @@ import { SUPPORTED_SITE_MATCHES } from "./src/settings/supportedSites";
 export default defineConfig({
   manifest: {
     name: "CNC1 UserPanel",
-    version: "1.7.0",
+    version: "1.8.0",
     description: "Панель инструментов администратора для CNC1/Bitrix",
     permissions: ["storage", "activeTab", "scripting", "sidePanel"],
     host_permissions: SUPPORTED_SITE_MATCHES,
