@@ -1,0 +1,23 @@
+.cnc1-section-copy-button[aria-busy="true"] { font-variant-numeric: tabular-nums; }
+
+.cnc1-section-copy-button[aria-busy="true"]::before {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  inline-size: 0.9em;
+  block-size: 0.9em;
+  margin-inline-end: 0.45em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.07em;
+  animation: cnc1-section-copy-spin 0.8s linear infinite;
+}
+
+@keyframes cnc1-section-copy-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cnc1-section-copy-button[aria-busy="true"]::before { animation: none; }
+}

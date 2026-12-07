@@ -1,0 +1,52 @@
+.cnc1-property-choice-trigger {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  margin-inline-end: 6px;
+  padding: 0;
+  vertical-align: middle;
+  border: 1px solid #d6aa60;
+  border-radius: 6px;
+  background: #fff3d9;
+  color: #79500f;
+  font: bold 16px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.cnc1-property-choice-trigger:hover { background: #ffe8b5; }
+
+.cnc1-property-choice-dialog {
+  box-sizing: border-box;
+  width: min(460px, calc(100vw - 32px));
+  max-height: min(560px, calc(100dvh - 32px));
+  padding: 16px;
+  border: 1px solid #d6dcdf;
+  border-radius: 9px;
+  background: #fff;
+  color: #202b30;
+  box-shadow: 0 12px 34px rgb(23 35 43 / 20%);
+  font: 14px/1.45 system-ui, sans-serif;
+}
+
+.cnc1-property-choice-dialog::backdrop { background: rgb(17 28 34 / 30%); }
+.cnc1-property-choice-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cnc1-property-choice-dialog header strong { font-size: 16px; }
+.cnc1-property-choice-dialog p { margin: 4px 0 12px; color: #485960; overflow-wrap: anywhere; }
+.cnc1-property-choice-dialog ul { display: grid; gap: 4px; padding: 0; margin: 0; list-style: none; }
+
+.cnc1-property-choice-dialog button {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #dce3e6;
+  border-radius: 6px;
+  background: #f7f9fa;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cnc1-property-choice-dialog li button { width: 100%; text-align: start; overflow-wrap: anywhere; }
+.cnc1-property-choice-dialog button:hover:enabled { background: #eaf1f4; }
+.cnc1-property-choice-dialog button:disabled { color: #56636b; cursor: default; }
+.cnc1-property-choice-dialog small { display: block; font-size: 12px; }

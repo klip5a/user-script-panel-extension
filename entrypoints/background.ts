@@ -1,4 +1,5 @@
 import { browser } from "wxt/browser";
+import { handleSourceRequest } from "../src/features/site-enhancements/section-copy/source";
 import {
   createMutationQueue,
   createStoreMutationHandler,
@@ -16,7 +17,9 @@ export default defineBackground(() => {
   const queue = createMutationQueue();
   const handleStoreMutation = createStoreMutationHandler(browser.storage.local);
 
-  browser.runtime.onMessage.addListener((message: unknown) => {
+  browser.runtime.onMessage.addListener((message: unknown, sender) => {
+    const sourceResponse = handleSourceRequest(message, sender.url);
+    if (sourceResponse) return sourceResponse;
     if (!isStoreMutationMessage(message)) return;
     return queue.enqueue(() => handleStoreMutation(message));
   });
