@@ -10,14 +10,10 @@ import {
   getExtensionSettings,
   subscribeToExtensionSettings,
 } from "../src/settings/storage";
+import { SUPPORTED_SITE_MATCHES } from "../src/settings/supportedSites";
 
 export default defineContentScript({
-  matches: [
-    "https://cnc1.ru/*",
-    "https://www.cnc1.ru/*",
-    "https://xn--80akihldccewegghem.xn--p1ai/*",
-    "https://technowood.ru/*"
-  ],
+  matches: SUPPORTED_SITE_MATCHES,
   runAt: "document_start",
   main(ctx) {
     let controller: ContentRuntimeController | null = null;

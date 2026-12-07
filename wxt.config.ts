@@ -1,6 +1,7 @@
 import { defineConfig } from "wxt";
 import preact from "@preact/preset-vite";
 import tailwindcss from "@tailwindcss/vite";
+import { SUPPORTED_SITE_MATCHES } from "./src/settings/supportedSites";
 
 export default defineConfig({
   manifest: {
@@ -8,12 +9,7 @@ export default defineConfig({
     version: "1.7.0",
     description: "Панель инструментов администратора для CNC1/Bitrix",
     permissions: ["storage", "activeTab", "scripting", "sidePanel"],
-    host_permissions: [
-      "https://cnc1.ru/*",
-      "https://www.cnc1.ru/*",
-      "https://xn--80akihldccewegghem.xn--p1ai/*",
-      "https://technowood.ru/*"
-    ],
+    host_permissions: SUPPORTED_SITE_MATCHES,
     icons: {
       16: "icon/16.png",
       32: "icon/32.png",

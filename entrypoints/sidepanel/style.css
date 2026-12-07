@@ -22,10 +22,9 @@ input {
 }
 
 .app-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
   padding-bottom: 12px;
   border-bottom: 1px solid #e5e7eb;
 }
@@ -54,14 +53,19 @@ small {
 }
 
 .status {
-  border: 1px solid #bae6fd;
+  border: 1px solid #cbd5e1;
   border-radius: 999px;
-  background: #e0f2fe;
-  color: #075985;
+  background: #f1f5f9;
+  color: #475569;
   font-size: 11px;
   font-weight: 700;
   padding: 4px 8px;
-  white-space: nowrap;
+}
+
+.status[data-supported] {
+  border-color: #bae6fd;
+  background: #e0f2fe;
+  color: #075985;
 }
 
 .settings-section {

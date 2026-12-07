@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "preact/hooks";
+import { browser } from "wxt/browser";
 import {
   DEFAULT_EXTENSION_SETTINGS,
   ENHANCEMENT_SETTINGS,
@@ -12,6 +13,7 @@ import {
   setExtensionSettings,
   subscribeToExtensionSettings,
 } from "../../src/settings/storage";
+import { getSupportedSiteName } from "../../src/settings/supportedSites";
 import { PropertyTemplateTransfer } from "./PropertyTemplateTransfer";
 
 function ToggleRow({
@@ -93,6 +95,48 @@ function SettingsSection({
   );
 }
 
+function ActiveSite() {
+  const [siteName, setSiteName] = useState<string | null>();
+
+  useEffect(() => {
+    let request = 0;
+
+    const refresh = async () => {
+      const currentRequest = ++request;
+      const [tab] = await browser.tabs.query({ active: true, currentWindow: true }).catch(() => []);
+      if (currentRequest === request) setSiteName(getSupportedSiteName(tab?.url));
+    };
+
+    const onUpdated: Parameters<typeof browser.tabs.onUpdated.addListener>[0] = (
+      _tabId,
+      change,
+      tab,
+    ) => {
+      if (tab.active && (change.url !== undefined || change.status === "complete")) void refresh();
+    };
+
+    browser.tabs.onActivated.addListener(refresh);
+    browser.tabs.onUpdated.addListener(onUpdated);
+    browser.tabs.onReplaced?.addListener(refresh);
+    void refresh();
+
+    return () => {
+      request++;
+      browser.tabs.onActivated.removeListener(refresh);
+      browser.tabs.onUpdated.removeListener(onUpdated);
+      browser.tabs.onReplaced?.removeListener(refresh);
+    };
+  }, []);
+
+  return (
+    <span className="status" role="status" data-supported={siteName ? "true" : undefined}>
+      {siteName === undefined && "Определяем сайт…"}
+      {siteName === null && "Вне рабочих сайтов"}
+      {siteName && `Активный сайт · ${siteName}`}
+    </span>
+  );
+}
+
 export function SidePanel() {
   const [settings, setSettings] = useState<ExtensionSettings>(DEFAULT_EXTENSION_SETTINGS);
   // Счётчик записей защищает rollback от перетирания более нового успешного действия.
@@ -149,7 +193,7 @@ export function SidePanel() {
           <h1>CNC1 UserPanel</h1>
           <p>Настройки расширения администратора</p>
         </div>
-        <span className="status">cnc1.ru</span>
+        <ActiveSite />
       </header>
 
       <SettingsSection
